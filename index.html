@@ -68,11 +68,11 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </head>
 <body>
 <header><div class="wrap"><nav>
-<a class="logo" href="#top"><img src="DATA_ANH_PNG" alt="Logo SAMSUNGATEST" width="34" height="34" style="border-radius:50%">SAMSUNGATEST™</a>
+<a class="logo" href="#top"><img src="logo.png" alt="Logo SAMSUNGATEST" width="34" height="34" style="border-radius:50%">SAMSUNGATEST™</a>
 <div class="links"><a href="#rom">ROM</a><a href="#video">Video</a><a href="#telegram">Telegram</a><a href="#huong-dan">Hướng dẫn</a><a href="#lien-he">Liên hệ</a></div>
 </nav></div></header>
 
-<img class="cover" src="DATA_ANH_JPEG" alt="Ảnh bìa SAMSUNGATEST™: Galaxy M51, Galaxy A51, TWRP, Magisk">
+<img class="cover" src="cover.jpg" alt="Ảnh bìa SAMSUNGATEST™: Galaxy M51, Galaxy A51, TWRP, Magisk">
 <div class="hero" id="top"><div class="wrap">
 <h1>Trải nghiệm <span>One UI mới nhất</span><br>trên Galaxy A51 &amp; M51</h1>
 <p>SAMSUNGATEST™ chia sẻ các bản ROM custom One UI từ 6.1.1 đến 9.5, kèm video review và hướng dẫn cài đặt dễ làm theo.</p>
@@ -143,7 +143,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <footer><div class="wrap">© 2026 SAMSUNGATEST™. Credit cho các nhà phát triển gốc của từng ROM.</div></footer>
 
 <script>
-var IMG={A51:"DATA_ANH_JPEG",M51:"DATA_ANH_JPEG"};
+var IMG={A51:"a51.jpg",M51:"m51.jpg"};
 var YT="https://www.youtube.com/@samsungatest67.0.youtube";
 var A="A51",AN="Galaxy A51 4G",M="M51",MN="Galaxy M51";
 var items=[
@@ -177,7 +177,7 @@ function render(){
 }
 function setCur(d){cur=d;document.querySelectorAll(".chip,.dev-tile").forEach(function(c){c.classList.toggle("on",c.getAttribute("data-d")===d)});render();}
 document.addEventListener("click",function(e){var b=e.target.closest(".chip,.dev-tile");if(!b)return;var d=b.getAttribute("data-d");setCur(b.classList.contains("dev-tile")&&cur===d?"all":d);});
-["A51","M51"].forEach(function(k){document.getElementById("img"+k).src=IMG[k];document.getElementById("cnt"+k).textContent=items.filter(function(i){return i.k===k}).length+" bản ROM";});
+["A51","M51"].forEach(function(k){document.getElementById("img"+k).src=IMG[k];document.getElementById("cnt"+k).textContent=items.filter(function(i){return i.k===k}).length+" b\u1ea3n ROM";});
 render();
 </script>
 </body>
