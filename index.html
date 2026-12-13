@@ -63,13 +63,14 @@ ol.steps li{margin-bottom:8px}
 .dev-tile span{color:var(--muted);font-size:14px}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
 .thumb{width:40px;height:50px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+.credit{font-size:13px;color:var(--accent2);font-weight:600;margin-top:-6px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
 <a class="logo" href="#top"><img src="logo.png" alt="Logo SAMSUNGATEST" width="34" height="34" style="border-radius:50%">SAMSUNGATEST™</a>
-<div class="links"><a href="#rom">ROM</a><a href="#video">Video</a><a href="#telegram">Telegram</a><a href="#huong-dan">Hướng dẫn</a><a href="#lien-he">Liên hệ</a></div>
+<div class="links"><a href="#rom">ROM</a><a href="#video">Video</a><a href="#twrp">TWRP</a><a href="#telegram">Telegram</a><a href="#huong-dan">Hướng dẫn</a><a href="#lien-he">Liên hệ</a></div>
 </nav></div></header>
 
 <img class="cover" src="cover.jpg" alt="Ảnh bìa SAMSUNGATEST™: Galaxy M51, Galaxy A51, TWRP, Magisk">
@@ -107,6 +108,15 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </div>
 </div></section>
 
+<section id="twrp"><div class="wrap">
+<h2>TWRP - Team Win Recovery Project</h2>
+<p class="sub">Recovery tùy chỉnh dùng để flash ROM, sao lưu và khôi phục dữ liệu.</p>
+<div class="social">
+<div class="soc"><b>Samsung Galaxy A51 4G</b><p>Bản TWRP dành cho Galaxy A51 4G.</p><a class="btn p" href="https://drive.google.com/file/d/1H-iS1de9sUiQhZObG9VVl26D6gnoQmO6/view" target="_blank" rel="noopener">Tải TWRP A51 4G</a></div>
+<div class="soc"><b>Samsung Galaxy M51</b><p>Thư mục chứa các bản TWRP cho Galaxy M51.</p><a class="btn p" href="https://drive.google.com/drive/folders/1l3dp_9o1_thDfTK3j-RzZ5OL6huM8u0g?usp=sharing" target="_blank" rel="noopener">Mở thư mục TWRP M51</a></div>
+</div>
+</div></section>
+
 <section id="telegram"><div class="wrap">
 <h2>Nhóm Telegram</h2>
 <p class="sub">Tham gia nhóm UPROM để trao đổi, hỏi đáp và nhận ROM mới cùng cộng đồng.</p>
@@ -132,11 +142,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
 <section id="lien-he"><div class="wrap">
 <h2>Liên hệ</h2>
-<p class="sub">Theo dõi kênh để nhận ROM và video mới sớm nhất.</p>
-<div class="btns" style="justify-content:flex-start">
-<a class="btn" href="https://www.youtube.com/@samsungatest67.0.youtube" target="_blank" rel="noopener">YouTube</a>
-<a class="btn" href="https://www.tiktok.com/@samsungatest67.0.id" target="_blank" rel="noopener">TikTok</a>
-<a class="btn" href="#telegram">Telegram</a>
+<p class="sub">Cần hỗ trợ hoặc muốn hợp tác? Liên hệ SAMSUNGATEST™ qua các kênh dưới đây.</p>
+<div class="social">
+<div class="soc"><b>Gmail</b><p>nguyennhattien665@gmail.com</p><a class="btn p" href="mailto:nguyennhattien665@gmail.com">Gửi email</a></div>
+<div class="soc"><b>Telegram</b><p>@samsungatest67</p><a class="btn p" href="https://t.me/samsungatest67" target="_blank" rel="noopener">Nhắn Telegram</a></div>
+<div class="soc"><b>TikTok</b><p>@samsungatest67.0.id</p><a class="btn p" href="https://www.tiktok.com/@samsungatest67.0.id" target="_blank" rel="noopener">Mở TikTok</a></div>
+<div class="soc"><b>Zalo</b><p>0368928173</p><a class="btn p" href="https://zalo.me/0368928173" target="_blank" rel="noopener">Nhắn Zalo</a></div>
 </div>
 </div></section>
 
@@ -147,31 +158,41 @@ var IMG={A51:"a51.jpg",M51:"m51.jpg"};
 var YT="https://www.youtube.com/@samsungatest67.0.youtube";
 var A="A51",AN="Galaxy A51 4G",M="M51",MN="Galaxy M51";
 var items=[
-{n:"One UI 6.1.1",a:"Android 14",k:A,dn:AN,v:"Bản ROM",l:"https://drive.google.com/file/d/1Kiz7r8iuc7BObxLvJKkVCM5jd92pgZeB/view"},
-{n:"One UI 7",a:"Android 15",k:A,dn:AN,v:"X-Rom",l:"https://romgalaxya51.github.io/#/rom/xromv16_1_1"},
+{n:"One UI 6.1.1",a:"Android 14",k:A,dn:AN,v:"Bản ROM",yt:"https://www.youtube.com/shorts/6CzKvey2uDU",l:"https://drive.google.com/file/d/1Kiz7r8iuc7BObxLvJKkVCM5jd92pgZeB/view"},
+{n:"One UI 7",a:"Android 15",k:A,dn:AN,v:"X-Rom",yt:"https://www.youtube.com/shorts/P46moH3MjVw",l:"https://romgalaxya51.github.io/#/rom/xromv16_1_1"},
+{n:"One UI 7",a:"Android 15",k:A,dn:AN,v:"Vought Project - Vanilla",c:"C\u1ed9ng \u0110\u1ed3ng Better Call Ice",l:"https://pixeldrain.com/u/1qZeriwr"},
 {n:"One UI 8",a:"Android 16",k:A,dn:AN,v:"Vought Project - UN1CA Edition",l:"https://drive.usercontent.google.com/download?id=1U6wlkkC8INeW7_Kccr8x1WoGnurcj8fk"},
-{n:"One UI 8",a:"Android 16",k:A,dn:AN,v:"SkyUI - FrostSky V0.1 BETA 1",l:"https://pixeldrain.com/u/CMbTyN2x"},
-{n:"One UI 8.5",a:"Android 16",k:A,dn:AN,v:"Vought Project",l:"https://pixeldrain.com/u/3unDRbBh"},
-{n:"One UI 8.5",a:"Android 16",k:A,dn:AN,v:"Vought Project - Crystal Edition",l:"https://pixeldrain.com/u/C65eLT64"},
+{n:"One UI 8",a:"Android 16",k:A,dn:AN,v:"SkyUI - FrostSky V0.1 BETA 1",yt:"https://www.youtube.com/shorts/PDI_qLr3VNc",l:"https://pixeldrain.com/u/CMbTyN2x"},
+{n:"One UI 8.5",a:"Android 16",k:A,dn:AN,v:"Vought Project",yt:"https://www.youtube.com/shorts/oEI2rvM23V0",l:"https://pixeldrain.com/u/3unDRbBh"},
+{n:"One UI 8.5",a:"Android 16",k:A,dn:AN,v:"Vought Project - Crystal Edition",yt:"https://www.youtube.com/watch?v=EE077I1e5Ok&t=72s",l:"https://pixeldrain.com/u/C65eLT64"},
 {n:"One UI 8.5",a:"Android 16",k:A,dn:AN,v:"Vought Project - Cupid Edition",l:"https://pixeldrain.com/u/Xxezf2u1"},
-{n:"One UI 9",a:"Android 17",k:A,dn:AN,v:"Vought Project - CRYBON Edition",l:"https://voughtproject.github.io/#about"},
-{n:"One UI 9",a:"Android 17",k:A,dn:AN,v:"Vought Project - Saturn Edition",l:"https://voughtproject.github.io/#about"},
+{n:"One UI 9",a:"Android 17",k:A,dn:AN,v:"Vought Project - CRYBON Edition",yt:"https://www.youtube.com/watch?v=g3KLFCReTC4&t=577s",l:"https://voughtproject.github.io/#about"},
+{n:"One UI 9",a:"Android 17",k:A,dn:AN,v:"Vought Project - Saturn Edition",yt:"https://www.youtube.com/shorts/tcLnRBSA3KM",l:"https://voughtproject.github.io/#about"},
 {n:"One UI 9.5",a:"Android 17",k:A,dn:AN,v:"Đang cập nhật",l:""},
-{n:"One UI 6.1.1",a:"Android 14",k:M,dn:MN,v:"UN1CA 2.5.6-R4",l:"https://drive.usercontent.google.com/download?id=1jHnAqrgC_owOYBv1MrUH_XcgEVA0XeS0&export=download&authuser=0"},
-{n:"One UI 7",a:"Android 15",k:M,dn:MN,v:"ExtremeROM 2.6.1",l:"https://pixeldrain.com/u/j6hdf3Lh"},
-{n:"One UI 8",a:"Android 16",k:M,dn:MN,v:"BananaOS 3.1.2",l:"https://pixeldrain.com/u/8F8ksNPh"},
-{n:"One UI 8",a:"Android 16",k:M,dn:MN,v:"UN1CA 3.2.1",l:"https://pixeldrain.com/u/YykSg1xu"},
-{n:"One UI 8.5",a:"Android 16",k:M,dn:MN,v:"UN1CA 4.0.0",l:"https://drive.google.com/file/d/1tqRoauXFDZJDlsDYxmlMBDT2MdVfPujp/view"},
-{n:"One UI 9",a:"Android 17",k:M,dn:MN,v:"UN1CA 5.3.0",l:"https://drive.google.com/file/d/1oEq76l1VUaaC_WR2yHHuXX7hz_M2NJP3/view"},
+{n:"One UI 6.1.1",a:"Android 14",k:M,dn:MN,v:"UN1CA 2.5.6-R4",yt:"https://www.youtube.com/watch?v=1rulZjo8E08&t=9s",l:"https://drive.usercontent.google.com/download?id=1jHnAqrgC_owOYBv1MrUH_XcgEVA0XeS0&export=download&authuser=0"},
+{n:"One UI 7",a:"Android 15",k:M,dn:MN,v:"ExtremeROM 2.6.1",yt:"https://www.youtube.com/shorts/n80R4DJxrbs",l:"https://pixeldrain.com/u/j6hdf3Lh"},
+{n:"One UI 8",a:"Android 16",k:M,dn:MN,v:"UN1CA 3.2.1",yt:"https://www.youtube.com/shorts/sJndYp5W7pw",l:"https://pixeldrain.com/u/YykSg1xu"},
+{n:"One UI 8.5",a:"Android 16",k:M,dn:MN,v:"UN1CA 4.0.0",yt:"https://www.youtube.com/shorts/GNGRgzWbMQY",l:"https://drive.google.com/file/d/1tqRoauXFDZJDlsDYxmlMBDT2MdVfPujp/view"},
+{n:"One UI 8.5",a:"Android 16",k:M,dn:MN,v:"SPIDERGIRL OS",c:"GitHub-mehedihjoy0",yt:"https://www.youtube.com/watch?v=b_VPdYa7_YQ&t=3s",l:"https://pixeldrain.com/u/HxWoAPiv"},
+{n:"One UI 9",a:"Android 17",k:M,dn:MN,v:"UN1CA 5.3.0",yt:"https://www.youtube.com/watch?v=E_b0qhQadTE&t=47s",l:"https://drive.google.com/file/d/1oEq76l1VUaaC_WR2yHHuXX7hz_M2NJP3/view"},
 {n:"One UI 9.5",a:"Android 17",k:M,dn:MN,v:"UN1CA 5.4.0",l:"https://drive.google.com/file/d/1DLLqIK8kcePvQhmKU8kD41QSu4NkTxv3/view"}
 ];
 var grid=document.getElementById("grid"),empty=document.getElementById("empty"),cur="all";
+function credit(i){
+  var m={
+    A51:{"One UI 6.1.1":"C\u1ed9ng \u0110\u1ed3ng X-ROM","One UI 7":"C\u1ed9ng \u0110\u1ed3ng X-ROM","One UI 8":"C\u1ed9ng \u0110\u1ed3ng Better Ice Call","One UI 8.5":"C\u1ed9ng \u0110\u1ed3ng Better Ice Call","One UI 9":"C\u1ed9ng \u0110\u1ed3ng Better Ice Call"},
+    M51:{"One UI 6.1.1":"GitHub-mehedihjoy0","One UI 7":"GitHub-mehedihjoy0","One UI 8":"GitHub-mehedihjoy0","One UI 8.5":"GitHub-Arnav3078","One UI 9":"GitHub-Arnav3078","One UI 9.5":"GitHub-Arnav3078"}
+  };
+  var c=i.c||(m[i.k]&&m[i.k][i.n]);
+  return c?'<div class="credit">Ghi c\u00f4ng: '+c+'</div>':"";
+}
 function render(){
   var list=items.filter(function(i){return cur==="all"||i.k===cur});
   grid.innerHTML=list.map(function(i){
+    var vd=!i.yt?'':'<a href="'+i.yt+'" target="_blank" rel="noopener">Xem video</a>';
     var dl=i.l?'<a class="dl" href="'+i.l+'" target="_blank" rel="noopener">Tải ROM</a>':'<a style="opacity:.5;pointer-events:none">Sắp có</a>';
-    return '<div class="card"><div class="top"><span class="tag">'+i.a+'</span><img class="thumb" src="'+IMG[i.k]+'" alt=""></div><h3>'+i.n+'</h3><div><b>'+i.v+'</b></div><div class="dev">Hỗ trợ: Samsung '+i.dn+'</div>'+
-    '<div class="row">'+dl+'<a href="'+YT+'" target="_blank" rel="noopener">Xem video</a></div></div>';
+    return '<div class="card"><div class="top"><span class="tag">'+i.a+'</span><img class="thumb" src="'+IMG[i.k]+'" alt=""></div><h3>'+i.n+'</h3>'+credit(i)+'<div><b>'+i.v+'</b></div><div class="dev">Hỗ trợ: Samsung '+i.dn+'</div>'+
+    '<div class="row">'+dl+vd+'</div></div>';
   }).join("");
   empty.style.display=list.length?"none":"block";
 }
