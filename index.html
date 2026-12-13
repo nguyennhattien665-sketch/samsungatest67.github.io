@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAMSUNGATEST™ – ROM One UI cho Galaxy A51 &amp; M51</title>
+<meta name="claude:search" content="Trang giới thiệu kênh SAMSUNGATEST™ với các bản ROM custom One UI 6.1.1 đến One UI 9.5 cho Samsung Galaxy A51 4G và Galaxy M51. Người xem lọc ROM theo thiết bị, xem video trên YouTube và TikTok, đọc hướng dẫn cài đặt. Giao diện tối, tông xanh dương, giống một trang kênh công nghệ Android.">
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--text:#12172b;--muted:#5a6483;--line:#dde2f0;--accent:#1259e8;--accent2:#00a37a;--hero1:#dfe8ff;--hero2:#f4f6fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f1d;--surface:#141a2e;--text:#eef1fb;--muted:#9aa5c7;--line:#252d49;--accent:#4d8dff;--accent2:#2fd6a3;--hero1:#16275a;--hero2:#0b0f1d}}
+:root[data-theme="dark"]{--bg:#0b0f1d;--surface:#141a2e;--text:#eef1fb;--muted:#9aa5c7;--line:#252d49;--accent:#4d8dff;--accent2:#2fd6a3;--hero1:#16275a;--hero2:#0b0f1d}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+nav .links{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+nav .links a:hover{color:var(--accent)}
+@media(max-width:640px){nav .links{display:none}}
+.cover{display:block;width:100%;max-height:340px;object-fit:cover;object-position:center}
+.hero{background:var(--bg);padding:48px 0 40px;text-align:center}
+.hero h1{font-size:clamp(32px,6vw,56px);margin:0 0 14px;line-height:1.15}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;margin:0 auto 28px;color:var(--muted);font-size:18px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:12px 22px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:var(--surface)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+section{padding:48px 0}
+h2{font-size:28px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 24px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:inherit;font-size:14px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:20px}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--hero1);color:var(--accent);font-weight:700}
+.dev{font-size:14px;color:var(--muted)}
+.card .row{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.card .row a{flex:1;text-align:center;padding:9px;border-radius:10px;font-size:14px;font-weight:700;border:1px solid var(--line)}
+.card .row a.dl{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{display:none;color:var(--muted);padding:20px 0}
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.soc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.soc b{font-size:20px;display:block;margin-bottom:6px}
+.soc p{color:var(--muted);margin:0 0 14px}
+ol.steps{padding-left:20px;margin:0}
+ol.steps li{margin-bottom:8px}
+.warn{margin-top:18px;padding:14px 16px;border-left:4px solid #e8a317;background:var(--surface);border-radius:8px;color:var(--muted);font-size:15px}
+.devs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:22px}
+.dev-tile{display:flex;align-items:center;gap:16px;text-align:left;font:inherit;color:var(--text);background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;transition:.15s}
+.dev-tile:hover{transform:translateY(-2px)}
+.dev-tile.on{border-color:var(--accent);box-shadow:0 6px 24px -10px var(--accent)}
+.dev-tile .pic{flex:none;width:92px;height:108px;border-radius:14px;background:linear-gradient(160deg,#fff,#dfe8ff);display:grid;place-items:center;overflow:hidden}
+.dev-tile .pic img{max-width:100%;max-height:100%;mix-blend-mode:multiply}
+.dev-tile b{display:block;font-size:18px}
+.dev-tile span{color:var(--muted);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.thumb{width:40px;height:50px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#top"><img src="DATA_ANH_PNG" alt="Logo SAMSUNGATEST" width="34" height="34" style="border-radius:50%">SAMSUNGATEST™</a>
+<div class="links"><a href="#rom">ROM</a><a href="#video">Video</a><a href="#telegram">Telegram</a><a href="#huong-dan">Hướng dẫn</a><a href="#lien-he">Liên hệ</a></div>
+</nav></div></header>
+
+<img class="cover" src="DATA_ANH_JPEG" alt="Ảnh bìa SAMSUNGATEST™: Galaxy M51, Galaxy A51, TWRP, Magisk">
+<div class="hero" id="top"><div class="wrap">
+<h1>Trải nghiệm <span>One UI mới nhất</span><br>trên Galaxy A51 &amp; M51</h1>
+<p>SAMSUNGATEST™ chia sẻ các bản ROM custom One UI từ 6.1.1 đến 9.5, kèm video review và hướng dẫn cài đặt dễ làm theo.</p>
+<div class="btns">
+<a class="btn p" href="#rom">Xem danh sách ROM</a>
+<a class="btn" href="https://www.youtube.com/@samsungatest67.0.youtube" target="_blank" rel="noopener">Xem video trên YouTube</a>
+</div>
+</div></div>
+
+<section id="rom"><div class="wrap">
+<h2>Danh sách ROM</h2>
+<p class="sub">Chọn thiết bị của bạn để xem các bản ROM tương ứng.</p>
+<div class="devs">
+<button class="dev-tile" data-d="A51"><div class="pic"><img id="imgA51" alt="Samsung Galaxy A51 4G"></div><div><b>Galaxy A51 4G</b><span id="cntA51"></span></div></button>
+<button class="dev-tile" data-d="M51"><div class="pic"><img id="imgM51" alt="Samsung Galaxy M51"></div><div><b>Galaxy M51</b><span id="cntM51"></span></div></button>
+</div>
+<div class="filters" id="filters">
+<button class="chip on" data-d="all">Tất cả</button>
+<button class="chip" data-d="A51">Galaxy A51 4G</button>
+<button class="chip" data-d="M51">Galaxy M51</button>
+</div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">Chưa có ROM cho Galaxy M51, mình sẽ cập nhật sớm.</div>
+</div></section>
+
+<section id="video"><div class="wrap">
+<h2>Video &amp; kênh</h2>
+<p class="sub">Xem review, so sánh và hướng dẫn chi tiết từng bản ROM.</p>
+<div class="social">
+<div class="soc"><b>YouTube</b><p>Video review, demo và hướng dẫn flash ROM đầy đủ.</p><a class="btn p" href="https://www.youtube.com/@samsungatest67.0.youtube" target="_blank" rel="noopener">Mở kênh YouTube</a></div>
+<div class="soc"><b>TikTok</b><p>Clip ngắn giới thiệu nhanh tính năng và cập nhật mới.</p><a class="btn p" href="https://www.tiktok.com/@samsungatest67.0.id" target="_blank" rel="noopener">Mở kênh TikTok</a></div>
+</div>
+</div></section>
+
+<section id="telegram"><div class="wrap">
+<h2>Nhóm Telegram</h2>
+<p class="sub">Tham gia nhóm UPROM để trao đổi, hỏi đáp và nhận ROM mới cùng cộng đồng.</p>
+<div class="social">
+<div class="soc"><b>UPROM Samsung Galaxy M51</b><p>Nhóm dành cho người dùng Galaxy M51.</p><a class="btn p" href="https://t.me/SammyM51Mods" target="_blank" rel="noopener">Vào nhóm M51</a></div>
+<div class="soc"><b>UPROM A51 4G: Better Call Ice</b><p>Nhóm UPROM dành cho người dùng Galaxy A51 4G.</p><a class="btn p" href="https://t.me/Bettercallice" target="_blank" rel="noopener">Vào nhóm Better Call Ice</a></div>
+<div class="soc"><b>UPROM A51 4G: Tiguan (X-ROM Archive)</b><p>Nhóm lưu trữ X-ROM cho Galaxy A51 4G.</p><a class="btn p" href="https://t.me/GalaxyA51user" target="_blank" rel="noopener">Vào nhóm Tiguan</a></div>
+</div>
+</div></section>
+
+<section id="huong-dan"><div class="wrap">
+<h2>Hướng dẫn cài đặt</h2>
+<p class="sub">Các bước chung, xem video của từng ROM để biết chi tiết.</p>
+<ol class="steps">
+<li>Sao lưu toàn bộ dữ liệu quan trọng.</li>
+<li>Mở khóa bootloader (OEM Unlock trong Tùy chọn nhà phát triển).</li>
+<li>Cài recovery tùy chỉnh phù hợp với máy.</li>
+<li>Wipe dữ liệu theo hướng dẫn, rồi flash ROM.</li>
+<li>Khởi động lại và thiết lập máy.</li>
+</ol>
+<div class="warn">⚠️ Mở khóa bootloader và flash ROM sẽ xóa dữ liệu và có thể làm mất bảo hành. Bạn tự chịu trách nhiệm khi thực hiện.</div>
+</div></section>
+
+<section id="lien-he"><div class="wrap">
+<h2>Liên hệ</h2>
+<p class="sub">Theo dõi kênh để nhận ROM và video mới sớm nhất.</p>
+<div class="btns" style="justify-content:flex-start">
+<a class="btn" href="https://www.youtube.com/@samsungatest67.0.youtube" target="_blank" rel="noopener">YouTube</a>
+<a class="btn" href="https://www.tiktok.com/@samsungatest67.0.id" target="_blank" rel="noopener">TikTok</a>
+<a class="btn" href="#telegram">Telegram</a>
+</div>
+</div></section>
+
+<footer><div class="wrap">© 2026 SAMSUNGATEST™. Credit cho các nhà phát triển gốc của từng ROM.</div></footer>
+
+<script>
+var IMG={A51:"DATA_ANH_JPEG",M51:"DATA_ANH_JPEG"};
+var YT="https://www.youtube.com/@samsungatest67.0.youtube";
+var A="A51",AN="Galaxy A51 4G",M="M51",MN="Galaxy M51";
+var items=[
+{n:"One UI 6.1.1",a:"Android 14",k:A,dn:AN,v:"Bản ROM",l:"https://drive.google.com/file/d/1Kiz7r8iuc7BObxLvJKkVCM5jd92pgZeB/view"},
+{n:"One UI 7",a:"Android 15",k:A,dn:AN,v:"X-Rom",l:"https://romgalaxya51.github.io/#/rom/xromv16_1_1"},
+{n:"One UI 8",a:"Android 16",k:A,dn:AN,v:"Vought Project - UN1CA Edition",l:"https://drive.usercontent.google.com/download?id=1U6wlkkC8INeW7_Kccr8x1WoGnurcj8fk"},
+{n:"One UI 8",a:"Android 16",k:A,dn:AN,v:"SkyUI - FrostSky V0.1 BETA 1",l:"https://pixeldrain.com/u/CMbTyN2x"},
+{n:"One UI 8.5",a:"Android 16",k:A,dn:AN,v:"Vought Project",l:"https://pixeldrain.com/u/3unDRbBh"},
+{n:"One UI 8.5",a:"Android 16",k:A,dn:AN,v:"Vought Project - Crystal Edition",l:"https://pixeldrain.com/u/C65eLT64"},
+{n:"One UI 8.5",a:"Android 16",k:A,dn:AN,v:"Vought Project - Cupid Edition",l:"https://pixeldrain.com/u/Xxezf2u1"},
+{n:"One UI 9",a:"Android 17",k:A,dn:AN,v:"Vought Project - CRYBON Edition",l:"https://voughtproject.github.io/#about"},
+{n:"One UI 9",a:"Android 17",k:A,dn:AN,v:"Vought Project - Saturn Edition",l:"https://voughtproject.github.io/#about"},
+{n:"One UI 9.5",a:"Android 17",k:A,dn:AN,v:"Đang cập nhật",l:""},
+{n:"One UI 6.1.1",a:"Android 14",k:M,dn:MN,v:"UN1CA 2.5.6-R4",l:"https://drive.usercontent.google.com/download?id=1jHnAqrgC_owOYBv1MrUH_XcgEVA0XeS0&export=download&authuser=0"},
+{n:"One UI 7",a:"Android 15",k:M,dn:MN,v:"ExtremeROM 2.6.1",l:"https://pixeldrain.com/u/j6hdf3Lh"},
+{n:"One UI 8",a:"Android 16",k:M,dn:MN,v:"BananaOS 3.1.2",l:"https://pixeldrain.com/u/8F8ksNPh"},
+{n:"One UI 8",a:"Android 16",k:M,dn:MN,v:"UN1CA 3.2.1",l:"https://pixeldrain.com/u/YykSg1xu"},
+{n:"One UI 8.5",a:"Android 16",k:M,dn:MN,v:"UN1CA 4.0.0",l:"https://drive.google.com/file/d/1tqRoauXFDZJDlsDYxmlMBDT2MdVfPujp/view"},
+{n:"One UI 9",a:"Android 17",k:M,dn:MN,v:"UN1CA 5.3.0",l:"https://drive.google.com/file/d/1oEq76l1VUaaC_WR2yHHuXX7hz_M2NJP3/view"},
+{n:"One UI 9.5",a:"Android 17",k:M,dn:MN,v:"UN1CA 5.4.0",l:"https://drive.google.com/file/d/1DLLqIK8kcePvQhmKU8kD41QSu4NkTxv3/view"}
+];
+var grid=document.getElementById("grid"),empty=document.getElementById("empty"),cur="all";
+function render(){
+  var list=items.filter(function(i){return cur==="all"||i.k===cur});
+  grid.innerHTML=list.map(function(i){
+    var dl=i.l?'<a class="dl" href="'+i.l+'" target="_blank" rel="noopener">Tải ROM</a>':'<a style="opacity:.5;pointer-events:none">Sắp có</a>';
+    return '<div class="card"><div class="top"><span class="tag">'+i.a+'</span><img class="thumb" src="'+IMG[i.k]+'" alt=""></div><h3>'+i.n+'</h3><div><b>'+i.v+'</b></div><div class="dev">Hỗ trợ: Samsung '+i.dn+'</div>'+
+    '<div class="row">'+dl+'<a href="'+YT+'" target="_blank" rel="noopener">Xem video</a></div></div>';
+  }).join("");
+  empty.style.display=list.length?"none":"block";
+}
+function setCur(d){cur=d;document.querySelectorAll(".chip,.dev-tile").forEach(function(c){c.classList.toggle("on",c.getAttribute("data-d")===d)});render();}
+document.addEventListener("click",function(e){var b=e.target.closest(".chip,.dev-tile");if(!b)return;var d=b.getAttribute("data-d");setCur(b.classList.contains("dev-tile")&&cur===d?"all":d);});
+["A51","M51"].forEach(function(k){document.getElementById("img"+k).src=IMG[k];document.getElementById("cnt"+k).textContent=items.filter(function(i){return i.k===k}).length+" bản ROM";});
+render();
+</script>
+</body>
+</html>
