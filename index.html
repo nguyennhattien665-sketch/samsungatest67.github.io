@@ -19,13 +19,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
 .logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
-nav .links{display:flex;gap:18px;font-size:14px;color:var(--muted)}
-nav .links a:hover{color:var(--accent)}
-@media(max-width:640px){nav .links{display:none}}
 .cover{display:block;width:100%;max-height:340px;object-fit:cover;object-position:center}
 .hero{background:var(--bg);padding:48px 0 40px;text-align:center}
 .hero h1{font-size:clamp(32px,6vw,56px);margin:0 0 14px;line-height:1.15}
-.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 .hero p{max-width:620px;margin:0 auto 28px;color:var(--muted);font-size:18px}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{padding:12px 22px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:var(--surface)}
@@ -64,13 +61,112 @@ ol.steps li{margin-bottom:8px}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
 .thumb{width:40px;height:50px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
 .credit{font-size:13px;color:var(--accent2);font-weight:600;margin-top:-6px}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.cover{animation:fade .9s ease both}
+.hero h1{animation:up .7s .1s both}
+.hero p{animation:up .7s .25s both}
+.hero .btns{animation:up .7s .4s both}
+.card{animation:pop .5s backwards;animation-delay:calc(var(--i,0)*70ms);transition:transform .2s,box-shadow .25s,border-color .2s}
+.card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 14px 30px -16px var(--accent)}
+.soc{transition:transform .2s,box-shadow .25s,border-color .2s}
+.soc:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 30px -16px var(--accent)}
+.btn{transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{box-shadow:0 8px 20px -10px var(--accent);filter:brightness(1.08)}
+.btn:active,.card .row a:active,.dev-tile:active{transform:scale(.96)}
+.card .row a{transition:transform .15s,filter .2s}
+.card .row a:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.dev-tile .pic img{transition:transform .35s}
+.dev-tile:hover .pic img{transform:translateY(-4px) rotate(-3deg) scale(1.05)}
+.dev-tile.on .pic img{transform:scale(1.06)}
+.thumb{transition:transform .3s}
+.card:hover .thumb{transform:rotate(6deg) scale(1.08)}
+header{transition:box-shadow .25s}
+header.sc{box-shadow:0 8px 22px -14px rgba(0,0,0,.5)}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:20}
+#toTop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700;box-shadow:0 10px 24px -10px var(--accent);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:15}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{filter:brightness(1.1)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.card,.soc,.dev-tile,.btn,.card .row a,.logo img,.thumb{transition-duration:.45s;transition-timing-function:cubic-bezier(.34,1.8,.64,1)}
+.logo img{transition-property:transform}
+#toTop{transition:opacity .25s,transform .45s cubic-bezier(.34,1.8,.64,1)}
+@media (hover:hover){
+.card:hover{transform:translateY(-8px) scale(1.03)}
+.soc:hover{transform:translateY(-6px) scale(1.025)}
+.dev-tile:hover{transform:translateY(-6px) scale(1.03)}
+.btn:hover{transform:translateY(-3px) scale(1.06)}
+.card .row a:hover{transform:translateY(-2px) scale(1.06)}
+.logo:hover img{transform:scale(1.15) rotate(-8deg)}
+#toTop.show:hover{transform:translateY(-4px) scale(1.12)}
+}
+.btn:active,.card .row a:active,.dev-tile:active{transform:scale(.94)}
+.menu{position:relative}
+.menu-btn{display:flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 16px;cursor:pointer;transition:border-color .2s,transform .45s cubic-bezier(.34,1.8,.64,1)}
+.menu-btn:hover{border-color:var(--accent);transform:translateY(-1px) scale(1.04)}
+.menu-btn:active{transform:scale(.95)}
+.menu-btn .ar{display:inline-block;transition:transform .25s}
+.menu.open .menu-btn{border-color:var(--accent)}
+.menu.open .menu-btn .ar{transform:rotate(180deg)}
+.menu-list{position:absolute;right:0;top:calc(100% + 10px);min-width:220px;max-height:70vh;overflow-y:auto;display:flex;flex-direction:column;gap:2px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-10px) scale(.97);transform-origin:top right;transition:opacity .22s,transform .3s cubic-bezier(.34,1.5,.64,1),visibility .22s}
+.menu.open .menu-list{opacity:1;visibility:visible;transform:none}
+.menu-list a{display:block;padding:11px 14px;border-radius:10px;font-weight:600;color:var(--text);transition:background .2s,color .2s,padding-left .2s}
+.menu-list a:hover{background:var(--hero1);color:var(--accent);padding-left:20px}
+.menu-list a.act{background:var(--hero1);color:var(--accent)}
+/* ===== Liquid Glass ===== */
+:root{--glass:rgba(255,255,255,.5);--glass2:rgba(255,255,255,.72);--glass-brd:rgba(255,255,255,.85);--hi:rgba(255,255,255,.95);--shd:rgba(40,60,120,.3);--b1:#6f9bff;--b2:#35e0b5;--b3:#c58bff;--bo:.5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(255,255,255,.07);--glass2:rgba(22,28,52,.72);--glass-brd:rgba(255,255,255,.16);--hi:rgba(255,255,255,.22);--shd:rgba(0,0,0,.65);--bo:.4}}
+:root[data-theme="dark"]{--glass:rgba(255,255,255,.07);--glass2:rgba(22,28,52,.72);--glass-brd:rgba(255,255,255,.16);--hi:rgba(255,255,255,.22);--shd:rgba(0,0,0,.65);--bo:.4}
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:var(--bo);animation:drift 24s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:52vmax;height:52vmax;left:-12vmax;top:-10vmax;background:var(--b1)}
+.bg i:nth-child(2){width:46vmax;height:46vmax;right:-14vmax;top:20vh;background:var(--b3);animation-duration:30s;animation-delay:-9s}
+.bg i:nth-child(3){width:50vmax;height:50vmax;left:15vw;bottom:-22vmax;background:var(--b2);animation-duration:34s;animation-delay:-15s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+#glow{position:fixed;left:0;top:0;width:480px;height:480px;margin:-240px 0 0 -240px;border-radius:50%;background:radial-gradient(circle,hsl(var(--h,210) 95% 62%/.4),transparent 65%);pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;will-change:transform}
+#glow.on{opacity:1}
+@media (hover:none){#glow{display:none}}
+.hero{background:transparent}
+header{background:var(--glass2);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--glass-brd)}
+footer{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border-top:1px solid var(--glass-brd)}
+.card,.soc,.dev-tile,.menu-btn,.btn:not(.p),.warn,.menu-list{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--glass-brd);box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 rgba(255,255,255,.08),0 12px 32px -16px var(--shd);isolation:isolate}
+.card,.soc,.dev-tile,.menu-btn,.btn:not(.p),.warn{position:relative}
+.menu-list{background:var(--glass2)}
+.warn{border-left:4px solid #e8a317}
+.dev-tile{border:2px solid var(--glass-brd)}
+.dev-tile.on,.dev-tile.on:hover{border-color:var(--accent)}
+.card .row a{background:rgba(255,255,255,.16);border-color:var(--glass-brd)}
+.btn.p{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px -12px var(--accent)}
+.card::before,
+.soc::before,
+.dev-tile::before,
+.menu-btn::before,
+.btn:not(.p)::before,
+.warn::before,
+.menu-list::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),hsl(var(--h,210) 95% 62%/.34),transparent 65%)}
+@media (hover:hover){
+.card:hover::before,.soc:hover::before,.dev-tile:hover::before,.menu-btn:hover::before,.btn:not(.p):hover::before,.warn:hover::before,.menu-list:hover::before{opacity:1}
+.card:hover,.soc:hover,.dev-tile:hover,.btn:not(.p):hover,.menu-btn:hover{border-color:hsl(var(--h,210) 90% 66%/.75);box-shadow:inset 0 1px 0 var(--hi),0 16px 36px -16px hsl(var(--h,210) 90% 58%/.85)}
+.dev-tile.on:hover{border-color:var(--accent)}
+.menu-list a:hover{background:hsl(var(--h,210) 90% 62%/.2)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--surface);--glass2:var(--surface)}}
+@media (prefers-reduced-motion:reduce){#glow{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="glow" aria-hidden="true"></div>
+<div id="bar"></div>
+<a id="toTop" href="#top" aria-label="Lên đầu trang">↑</a>
 <header><div class="wrap"><nav>
 <a class="logo" href="#top"><img src="logo.png" alt="Logo SAMSUNGATEST" width="34" height="34" style="border-radius:50%">SAMSUNGATEST™</a>
-<div class="links"><a href="#rom">ROM</a><a href="#video">Video</a><a href="#twrp">TWRP</a><a href="#telegram">Telegram</a><a href="#huong-dan">Hướng dẫn</a><a href="#lien-he">Liên hệ</a></div>
+<div class="menu" id="menu"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuList">☰ Mục lục <span class="ar">▾</span></button><div class="menu-list" id="menuList"><a href="#rom">ROM</a><a href="#video">Video</a><a href="#twrp">TWRP</a><a href="#orangefox">OrangeFox</a><a href="#gapps">Gapps</a><a href="#kernel">Kernel</a><a href="#telegram">Telegram</a><a href="#huong-dan">Hướng dẫn</a><a href="#lien-he">Liên hệ</a></div></div>
 </nav></div></header>
 
 <img class="cover" src="cover.jpg" alt="Ảnh bìa SAMSUNGATEST™: Galaxy M51, Galaxy A51, TWRP, Magisk">
@@ -78,8 +174,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <h1>Trải nghiệm <span>One UI mới nhất</span><br>trên Galaxy A51 &amp; M51</h1>
 <p>SAMSUNGATEST™ chia sẻ các bản ROM custom One UI từ 6.1.1 đến 9.5, kèm video review và hướng dẫn cài đặt dễ làm theo.</p>
 <div class="btns">
-<a class="btn p" href="#rom">Xem danh sách ROM</a>
-<a class="btn" href="https://www.youtube.com/@samsungatest67.0.youtube" target="_blank" rel="noopener">Xem video trên YouTube</a>
+<a class="btn p" href="https://www.tiktok.com/@samsungatest67.0.id" target="_blank" rel="noopener">Xem video trên TikTok</a>
+<a class="btn p" href="https://www.youtube.com/@samsungatest67.0.youtube" target="_blank" rel="noopener">Xem video trên YouTube</a>
 </div>
 </div></div>
 
@@ -90,13 +186,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <button class="dev-tile" data-d="A51"><div class="pic"><img id="imgA51" alt="Samsung Galaxy A51 4G"></div><div><b>Galaxy A51 4G</b><span id="cntA51"></span></div></button>
 <button class="dev-tile" data-d="M51"><div class="pic"><img id="imgM51" alt="Samsung Galaxy M51"></div><div><b>Galaxy M51</b><span id="cntM51"></span></div></button>
 </div>
-<div class="filters" id="filters">
-<button class="chip on" data-d="all">Tất cả</button>
-<button class="chip" data-d="A51">Galaxy A51 4G</button>
-<button class="chip" data-d="M51">Galaxy M51</button>
-</div>
 <div class="grid" id="grid"></div>
-<div class="empty" id="empty">Chưa có ROM cho Galaxy M51, mình sẽ cập nhật sớm.</div>
+<div class="empty" id="empty">Bấm vào một thiết bị ở trên để xem các bản ROM.</div>
 </div></section>
 
 <section id="video"><div class="wrap">
@@ -114,6 +205,33 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div class="social">
 <div class="soc"><b>Samsung Galaxy A51 4G</b><p>Bản TWRP dành cho Galaxy A51 4G.</p><a class="btn p" href="https://drive.google.com/file/d/1H-iS1de9sUiQhZObG9VVl26D6gnoQmO6/view" target="_blank" rel="noopener">Tải TWRP A51 4G</a></div>
 <div class="soc"><b>Samsung Galaxy M51</b><p>Thư mục chứa các bản TWRP cho Galaxy M51.</p><a class="btn p" href="https://drive.google.com/drive/folders/1l3dp_9o1_thDfTK3j-RzZ5OL6huM8u0g?usp=sharing" target="_blank" rel="noopener">Mở thư mục TWRP M51</a></div>
+</div>
+</div></section>
+
+<section id="orangefox"><div class="wrap">
+<h2>OrangeFox Recovery</h2>
+<p class="sub">Recovery tùy chỉnh thay thế TWRP.</p>
+<div class="social">
+<div class="soc"><b>Samsung Galaxy A51 4G</b><p>Thư mục chứa bản OrangeFox cho Galaxy A51 4G.</p><a class="btn p" href="https://drive.google.com/drive/folders/1G1dz8EPH9oTgUVYgtSsGbMd5Q5PHShPT?usp=sharing" target="_blank" rel="noopener">Mở thư mục OrangeFox A51 4G</a></div>
+<div class="soc"><b>Samsung Galaxy M51</b><p>Bản phát hành OrangeFox cho Galaxy M51 trên GitHub.</p><a class="btn p" href="https://github.com/kurtnettle/android_device_samsung_m51_recovery/releases/tag/R12.0_8" target="_blank" rel="noopener">Tải OrangeFox M51</a></div>
+</div>
+</div></section>
+
+<section id="gapps"><div class="wrap">
+<h2>Gapps</h2>
+<p class="sub">Gói Google Apps để cài sau khi flash ROM, chọn đúng bản theo phiên bản Android.</p>
+<div class="social">
+<div class="soc"><b>Samsung Galaxy A51 4G</b><p>Chọn bản Gapps theo Android của ROM bạn dùng.</p><div class="btns" style="justify-content:flex-start"><a class="btn p" href="https://sourceforge.net/projects/nikgapps/files/Releases/Android-16/28-Nov-2025/NikGapps-core-arm64-16-20251128-signed.zip/download" target="_blank" rel="noopener">Android 16</a><a class="btn p" href="https://sourceforge.net/projects/litegapps/files/litegapps/arm64/37/core/2026-05-13/" target="_blank" rel="noopener">Android 17</a></div></div>
+<div class="soc"><b>Samsung Galaxy M51</b><p>Chọn bản Gapps theo Android của ROM bạn dùng.</p><div class="btns" style="justify-content:flex-start"><a class="btn p" href="https://sourceforge.net/projects/nikgapps/files/Releases/" target="_blank" rel="noopener">Android 16</a><a class="btn p" href="https://sourceforge.net/projects/nikgapps/files/Releases/Android-17/19-Nov-2026/NikGapps-core-arm64-17-20261119-signed.zip/download" target="_blank" rel="noopener">Android 17</a></div></div>
+</div>
+</div></section>
+
+<section id="kernel"><div class="wrap">
+<h2>Kernel | New Update</h2>
+<p class="sub">Kernel tùy chỉnh cho Galaxy A51 4G và Galaxy M51.</p>
+<div class="social">
+<div class="soc"><b>Samsung Galaxy A51 4G</b><p>Thư mục chứa các bản Kernel cho Galaxy A51 4G.</p><a class="btn p" href="https://drive.google.com/drive/folders/1qRpiFNgZfFdn-mUFefnGqrFOJCsVo2-d?usp=sharing" target="_blank" rel="noopener">Mở thư mục Kernel A51 4G</a></div>
+<div class="soc"><b>Samsung Galaxy M51</b><p>Chọn bản có KSU (KernelSU) hoặc không KSU.</p><div class="btns" style="justify-content:flex-start"><a class="btn p" href="https://github.com/kurtnettle/android_kernel_samsung_sm7150/releases/download/20261212-070916/LostPrime-m51-ksu_20261212-070916.zip" target="_blank" rel="noopener">KSU</a><a class="btn p" href="https://github.com/kurtnettle/android_kernel_samsung_sm7150/releases/download/20261212-070916/LostPrime-m51-non-ksu_20261212-070916.zip" target="_blank" rel="noopener">Non-KSU</a></div></div>
 </div>
 </div></section>
 
@@ -177,7 +295,7 @@ var items=[
 {n:"One UI 9",a:"Android 17",k:M,dn:MN,v:"UN1CA 5.3.0",yt:"https://www.youtube.com/watch?v=E_b0qhQadTE&t=47s",l:"https://drive.google.com/file/d/1oEq76l1VUaaC_WR2yHHuXX7hz_M2NJP3/view"},
 {n:"One UI 9.5",a:"Android 17",k:M,dn:MN,v:"UN1CA 5.4.0",l:"https://drive.google.com/file/d/1DLLqIK8kcePvQhmKU8kD41QSu4NkTxv3/view"}
 ];
-var grid=document.getElementById("grid"),empty=document.getElementById("empty"),cur="all";
+var grid=document.getElementById("grid"),empty=document.getElementById("empty"),cur="";
 function credit(i){
   var m={
     A51:{"One UI 6.1.1":"C\u1ed9ng \u0110\u1ed3ng X-ROM","One UI 7":"C\u1ed9ng \u0110\u1ed3ng X-ROM","One UI 8":"C\u1ed9ng \u0110\u1ed3ng Better Ice Call","One UI 8.5":"C\u1ed9ng \u0110\u1ed3ng Better Ice Call","One UI 9":"C\u1ed9ng \u0110\u1ed3ng Better Ice Call"},
@@ -187,19 +305,81 @@ function credit(i){
   return c?'<div class="credit">Ghi c\u00f4ng: '+c+'</div>':"";
 }
 function render(){
-  var list=items.filter(function(i){return cur==="all"||i.k===cur});
-  grid.innerHTML=list.map(function(i){
+  var list=items.filter(function(i){return i.k===cur});
+  grid.innerHTML=list.map(function(i,n){
     var vd=!i.yt?'':'<a href="'+i.yt+'" target="_blank" rel="noopener">Xem video</a>';
     var dl=i.l?'<a class="dl" href="'+i.l+'" target="_blank" rel="noopener">Tải ROM</a>':'<a style="opacity:.5;pointer-events:none">Sắp có</a>';
-    return '<div class="card"><div class="top"><span class="tag">'+i.a+'</span><img class="thumb" src="'+IMG[i.k]+'" alt=""></div><h3>'+i.n+'</h3>'+credit(i)+'<div><b>'+i.v+'</b></div><div class="dev">Hỗ trợ: Samsung '+i.dn+'</div>'+
+    return '<div class="card" style="--i:'+n+'"><div class="top"><span class="tag">'+i.a+'</span><img class="thumb" src="'+IMG[i.k]+'" alt=""></div><h3>'+i.n+'</h3>'+credit(i)+'<div><b>'+i.v+'</b></div><div class="dev">Hỗ trợ: Samsung '+i.dn+'</div>'+
     '<div class="row">'+dl+vd+'</div></div>';
   }).join("");
   empty.style.display=list.length?"none":"block";
 }
-function setCur(d){cur=d;document.querySelectorAll(".chip,.dev-tile").forEach(function(c){c.classList.toggle("on",c.getAttribute("data-d")===d)});render();}
-document.addEventListener("click",function(e){var b=e.target.closest(".chip,.dev-tile");if(!b)return;var d=b.getAttribute("data-d");setCur(b.classList.contains("dev-tile")&&cur===d?"all":d);});
+function setCur(d){cur=d;document.querySelectorAll(".dev-tile").forEach(function(c){c.classList.toggle("on",c.getAttribute("data-d")===d)});render();}
+document.addEventListener("click",function(e){var b=e.target.closest(".dev-tile");if(!b)return;var d=b.getAttribute("data-d");setCur(cur===d?"":d);});
 ["A51","M51"].forEach(function(k){document.getElementById("img"+k).src=IMG[k];document.getElementById("cnt"+k).textContent=items.filter(function(i){return i.k===k}).length+" b\u1ea3n ROM";});
-render();
+setCur("");
+(function(){
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var els=document.querySelectorAll("section .wrap > h2, section .wrap > .sub, .devs, .soc, .warn, ol.steps");
+if(!rm&&"IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var el=e.target;io.unobserve(el);
+    requestAnimationFrame(function(){el.classList.add("in");});
+    setTimeout(function(){el.classList.remove("reveal","in");el.style.transitionDelay="";},900+(parseFloat(el.style.transitionDelay)||0)*1000);
+  });},{threshold:.12});
+  els.forEach(function(el){
+    var sib=el.parentElement.querySelectorAll(":scope > .soc");
+    var k=[].indexOf.call(sib,el);
+    if(k>0)el.style.transitionDelay=(k*0.12)+"s";
+    el.classList.add("reveal");io.observe(el);
+  });
+}
+var bar=document.getElementById("bar"),top=document.getElementById("toTop"),hd=document.querySelector("header");
+var links=[].slice.call(document.querySelectorAll('.menu-list a[href^="#"]'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute("href"));});
+var tick=false;
+function upd(){
+  tick=false;
+  var y=window.scrollY||0,max=document.documentElement.scrollHeight-window.innerHeight;
+  bar.style.width=(max>0?Math.min(100,y/max*100):0)+"%";
+  top.classList.toggle("show",y>600);
+  hd.classList.toggle("sc",y>10);
+  var cur=-1;
+  secs.forEach(function(s,n){if(s&&s.getBoundingClientRect().top<=120)cur=n;});
+  links.forEach(function(a,n){a.classList.toggle("act",n===cur);});
+}
+window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+window.addEventListener("resize",upd);
+upd();
+})();
+(function(){
+var m=document.getElementById("menu"),b=document.getElementById("menuBtn");
+function set(o){m.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");}
+b.addEventListener("click",function(e){e.stopPropagation();set(!m.classList.contains("open"));});
+document.getElementById("menuList").addEventListener("click",function(e){if(e.target.closest("a"))set(false);});
+document.addEventListener("click",function(e){if(!m.contains(e.target))set(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});
+})();
+(function(){
+var glow=document.getElementById("glow"),x=0,y=0,hue=210,raf=0;
+var SEL=".card,.soc,.dev-tile,.menu-btn,.btn,.warn,.menu-list";
+function frame(){raf=0;glow.style.transform="translate("+x+"px,"+y+"px)";glow.style.setProperty("--h",hue);}
+document.addEventListener("pointermove",function(e){
+  if(e.pointerType==="touch")return;
+  x=e.clientX;y=e.clientY;
+  hue=Math.round(190+x/window.innerWidth*150+y/window.innerHeight*30);
+  glow.classList.add("on");
+  var n=e.target.closest?e.target.closest(SEL):null;
+  while(n){
+    var r=n.getBoundingClientRect();
+    n.style.setProperty("--mx",(x-r.left)+"px");n.style.setProperty("--my",(y-r.top)+"px");n.style.setProperty("--h",hue);
+    n=n.parentElement?n.parentElement.closest(SEL):null;
+  }
+  if(!raf)raf=requestAnimationFrame(frame);
+},{passive:true});
+document.documentElement.addEventListener("mouseleave",function(){glow.classList.remove("on");});
+})();
 </script>
 </body>
 </html>
