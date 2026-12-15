@@ -42,7 +42,64 @@ h2{font-size:28px;margin:0 0 6px}
 .card .row{display:flex;gap:8px;margin-top:auto;padding-top:8px}
 .card .row a{flex:1;text-align:center;padding:9px;border-radius:10px;font-size:14px;font-weight:700;border:1px solid var(--line)}
 .card .row a.dl{background:var(--accent);border-color:var(--accent);color:#fff}
-.empty{display:none;color:var(--muted);padding:20px 0}
+.rv{--cx:50%;--cy:50%;position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;clip-path:circle(0 at var(--cx) var(--cy));transition:clip-path .65s cubic-bezier(.65,0,.35,1),visibility 0s .65s}
+.rv.open{visibility:visible;clip-path:circle(150vmax at var(--cx) var(--cy));transition:clip-path .7s cubic-bezier(.65,0,.35,1),visibility 0s}
+.rv.open .rv-in{animation:rvdown .5s .35s cubic-bezier(.22,1,.36,1) backwards}
+.rv.enter .card{animation-delay:calc(.4s + var(--i,0)*70ms)}
+.rv.enter .gt{animation:rvdown .5s .45s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes rvdown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+.rv-bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.rv-in{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding-top:12px;padding-bottom:12px}
+.rv-t{display:flex;align-items:center;gap:12px;min-width:0}
+.rv-t img{width:36px;height:52px;object-fit:contain;flex:none}
+.rv-t b{display:block;font-size:20px;line-height:1.2}
+.rv-t span{color:var(--muted);font-size:14px}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:8px;flex:none;border-radius:.28em;display:inline-block}
+.btn .ic{box-shadow:0 0 0 1.5px rgba(255,255,255,.9);margin-right:10px}
+h2 .ic{width:1.05em;height:1.05em;margin-right:12px;vertical-align:-.12em}
+.soc b .ic{width:1.3em;height:1.3em;vertical-align:-.28em}
+.menu-list a::before{display:inline-block;width:1.15em;text-align:center}
+.rv-t{font:inherit;color:inherit;background:none;border:0;padding:6px 10px 6px 6px;margin:-6px 0 -6px -6px;border-radius:14px;text-align:left;cursor:default}
+.rv-t.has{cursor:pointer;transition:background .2s}
+.rv-t.has:hover{background:var(--surface)}
+.rv-t.has:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rv-chev{display:none;flex:none;width:28px;height:28px;border-radius:50%;place-items:center;background:var(--hero1);color:var(--accent);transition:transform .3s cubic-bezier(.34,1.4,.64,1)}
+.rv-t.has .rv-chev{display:grid}
+.rv-t.has[aria-expanded="true"] .rv-chev{transform:rotate(180deg)}
+.rv-t .rv-hint{display:none;color:var(--accent);font-size:12px;font-weight:700}
+.rv-t.has .rv-hint{display:block}
+.specs{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1),margin .4s}
+.specs.open{grid-template-rows:1fr;margin-bottom:24px}
+.specs>div{overflow:hidden;min-height:0}
+.specs-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.specs-box h3{margin:0 0 10px;font-size:18px}
+.sp-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.sp-row:first-of-type{border-top:0}
+.sp-row span{color:var(--muted);flex:none}
+.sp-row b{text-align:right;font-weight:600}
+@media (max-width:520px){.sp-row{flex-direction:column;gap:2px}.sp-row b{text-align:left}}
+@media (prefers-reduced-motion:reduce){.specs,.rv-chev{transition:none}}
+.rv-x{cursor:pointer;flex:none;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid var(--accent);background:var(--accent);color:#fff;box-shadow:0 8px 20px -10px var(--accent);transition:transform .25s cubic-bezier(.34,1.6,.64,1),filter .2s}
+.rv-x svg{transition:transform .25s cubic-bezier(.34,1.6,.64,1)}
+.rv-x:hover{filter:brightness(1.1)}
+.rv-x:hover svg{transform:translateX(-3px)}
+.rv-x:active{transform:scale(.9)}
+.rv-body{padding-top:24px;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion:reduce){.rv,.rv.open{transition:none}.rv.open .rv-in,.rv.enter .gt{animation:none}.rv.enter .card{animation-delay:0s}}
+.gt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.gt .chip{font-weight:700;padding:10px 20px}
+.gt .chip small{opacity:.75;font-weight:600;margin-left:4px}
+.gt .chip{transition:background .3s,color .3s,border-color .3s,transform .2s,box-shadow .3s}
+.gt .chip:hover{transform:translateY(-2px)}
+.gt .chip:active{transform:scale(.95)}
+.gt .chip.on{box-shadow:0 8px 20px -10px var(--accent)}
+.gbody{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+@keyframes slR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes slL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.gbody.s-r{animation:slR .45s cubic-bezier(.22,1,.36,1)}
+.gbody.s-l{animation:slL .45s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.gbody.s-r,.gbody.s-l{animation:none}}
+.gn{grid-column:1/-1;color:var(--muted);font-size:15px;padding:4px 0 8px}
 .social{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .soc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
 .soc b{font-size:20px;display:block;margin-bottom:6px}
@@ -223,9 +280,14 @@ footer{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(160%)
 @keyframes startw{from{opacity:calc(var(--star) * .45)}to{opacity:var(--star)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+.menu-list a[href="#twrp"]::before{content:"";width:1.15em;height:1.15em;vertical-align:-.2em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%231565C0%22%2F%3E%3Cpath%20d%3D%22M12%204.500l6.500%203.600v7.800L12%2019.500l-6.500-3.600V8.100z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.600%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ctext%20x%3D%2212%22%20y%3D%2214.200%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%226.400%22%20fill%3D%22%23fff%22%3ETW%3C%2Ftext%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.menu-list a[href="#orangefox"]::before{content:"";width:1.15em;height:1.15em;vertical-align:-.2em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%232b2b2b%22%2F%3E%3Cpath%20d%3D%22M4%204.500l5%203h6l5-3v8.200c0%203.600-3.400%207-8%207s-8-3.400-8-7z%22%20fill%3D%22%23FF8A00%22%2F%3E%3Cpath%20d%3D%22M5.500%2013c1.500%202%203.700%202.900%206.500%202.900s5-.9%206.500-2.900c0%203.200-2.800%206-6.500%206s-6.500-2.800-6.500-6z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M10.600%2016.200h2.800l-1.400%201.600z%22%20fill%3D%22%23222%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2211.500%22%20r%3D%221%22%20fill%3D%22%23222%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2211.500%22%20r%3D%221%22%20fill%3D%22%23222%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.menu-list a[href="#telegram"]::before{content:"";width:1.15em;height:1.15em;vertical-align:-.2em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2212%22%20fill%3D%22%23229ED9%22%2F%3E%3Cpath%20d%3D%22M5.300%2011.800l11.800-4.600c.5-.2%201%20.1.8.9l-2%209.500c-.1.700-.6.900-1.200.5l-3-2.300-1.500%201.400c-.2.200-.3.300-.6.300l.2-3.100%205.600-5.100c.2-.2-.1-.3-.4-.1l-6.900%204.400-3-.9c-.6-.2-.7-.6.2-.9z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-yt" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FF0000"/><path d="M9.6 7.8v8.4l7-4.2z" fill="#fff"/></symbol><symbol id="i-tt" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#010101"/><g transform="translate(5.2 4.4) scale(.6)"><path fill="#25F4EE" transform="translate(-1.1 .9)" d="M12.5.02c1.3-.02 2.6-.01 3.9-.02.1 1.5.6 3.1 1.8 4.2 1.1 1.1 2.7 1.6 4.2 1.8v4c-1.400-.1-2.900-.4-4.200-1-.6-.3-1.100-.6-1.600-.9 0 2.900 0 5.800 0 8.800-.1 1.400-.5 2.800-1.400 3.900-1.300 1.900-3.600 3.200-5.900 3.200-1.400.1-2.900-.3-4.100-1-2-1.200-3.400-3.400-3.600-5.700 0-.5 0-1 0-1.500.2-1.900 1.100-3.700 2.600-5 1.700-1.400 4-2.100 6.200-1.700 0 1.500 0 3-.1 4.400-1-.3-2.100-.2-3 .4-.6.400-1.100 1-1.400 1.800-.2.500-.1 1.100-.1 1.600.2 1.600 1.800 3 3.500 2.900 1.100 0 2.200-.7 2.800-1.600.2-.3.400-.7.400-1.100.1-1.800.1-3.600.1-5.400 0-4 0-8 0-12.100z"/><path fill="#FE2C55" transform="translate(1.1 -.9)" d="M12.5.02c1.3-.02 2.6-.01 3.9-.02.1 1.5.6 3.1 1.8 4.2 1.1 1.1 2.7 1.6 4.2 1.8v4c-1.400-.1-2.900-.4-4.200-1-.6-.3-1.100-.6-1.600-.9 0 2.900 0 5.800 0 8.800-.1 1.400-.5 2.800-1.400 3.900-1.300 1.900-3.600 3.200-5.900 3.200-1.400.1-2.900-.3-4.100-1-2-1.200-3.400-3.400-3.600-5.700 0-.5 0-1 0-1.500.2-1.900 1.100-3.700 2.600-5 1.700-1.400 4-2.100 6.200-1.700 0 1.500 0 3-.1 4.400-1-.3-2.100-.2-3 .4-.6.400-1.100 1-1.400 1.800-.2.500-.1 1.100-.1 1.600.2 1.600 1.800 3 3.500 2.900 1.100 0 2.200-.7 2.800-1.600.2-.3.400-.7.400-1.100.1-1.800.1-3.600.1-5.400 0-4 0-8 0-12.100z"/><path fill="#fff" d="M12.5.02c1.3-.02 2.6-.01 3.9-.02.1 1.5.6 3.1 1.8 4.2 1.1 1.1 2.7 1.6 4.2 1.8v4c-1.400-.1-2.900-.4-4.200-1-.6-.3-1.100-.6-1.600-.9 0 2.900 0 5.800 0 8.800-.1 1.400-.5 2.800-1.400 3.900-1.300 1.900-3.600 3.200-5.900 3.200-1.400.1-2.900-.3-4.100-1-2-1.200-3.400-3.400-3.600-5.700 0-.5 0-1 0-1.500.2-1.900 1.100-3.700 2.600-5 1.700-1.400 4-2.100 6.200-1.700 0 1.500 0 3-.1 4.400-1-.3-2.100-.2-3 .4-.6.400-1.100 1-1.400 1.800-.2.500-.1 1.100-.1 1.600.2 1.600 1.800 3 3.500 2.900 1.100 0 2.200-.7 2.800-1.600.2-.3.400-.7.400-1.100.1-1.800.1-3.600.1-5.400 0-4 0-8 0-12.100z"/></g></symbol><symbol id="i-gm" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#fff" stroke="#dadce0"/><path d="M4 8v9.2c0 .5.4.8.8.8H7.300v-6.500L4 8z" fill="#4285F4"/><path d="M20 8v9.200c0 .5-.4.8-.8.8h-2.500v-6.500L20 8z" fill="#34A853"/><path d="M7.300 18v-6.500L12 15l4.700-3.500V18" fill="#C5221F" opacity="0"/><path d="M4 7.300c0-1.600 1.800-2.500 3.100-1.600L12 9.400l4.900-3.700c1.300-1 3.100-.1 3.100 1.600V8l-3.300 3.500L12 15l-4.700-3.500L4 8z" fill="#EA4335"/><path d="M16.700 6.200v5.300L20 8v-.7c0-1.600-1.800-2.500-3.100-1.600z" fill="#FBBC04"/><path d="M7.300 6.200v5.300L4 8v-.7c0-1.600 1.800-2.500 3.100-1.600z" fill="#C5221F"/></symbol><symbol id="i-tg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path d="M5.300 11.800l11.800-4.600c.5-.2 1 .1.8.9l-2 9.500c-.1.700-.6.900-1.200.5l-3-2.300-1.500 1.400c-.2.200-.3.300-.6.300l.2-3.100 5.600-5.100c.2-.2-.1-.3-.4-.1l-6.900 4.400-3-.9c-.6-.2-.7-.6.2-.9z" fill="#fff"/></symbol><symbol id="i-zl" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0068FF"/><text x="12" y="15.600" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="8.600" fill="#fff">Zalo</text></symbol><symbol id="i-tw" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1565C0"/><path d="M12 4.500l6.500 3.600v7.800L12 19.500l-6.500-3.600V8.100z" fill="none" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/><text x="12" y="14.200" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="6.400" fill="#fff">TW</text></symbol><symbol id="i-of" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#2b2b2b"/><path d="M4 4.500l5 3h6l5-3v8.200c0 3.600-3.400 7-8 7s-8-3.400-8-7z" fill="#FF8A00"/><path d="M5.500 13c1.500 2 3.700 2.900 6.500 2.900s5-.9 6.500-2.900c0 3.200-2.800 6-6.500 6s-6.500-2.800-6.500-6z" fill="#fff"/><path d="M10.600 16.200h2.800l-1.400 1.600z" fill="#222"/><circle cx="9" cy="11.500" r="1" fill="#222"/><circle cx="15" cy="11.500" r="1" fill="#222"/></symbol></defs></svg>
+
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="stars" aria-hidden="true"></div>
 <div class="scene" aria-hidden="true"><svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
@@ -249,8 +311,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <h1>Trải nghiệm <span>One UI mới nhất</span><br>trên Galaxy A51 &amp; M51</h1>
 <p>SAMSUNGATEST™ chia sẻ các bản ROM custom One UI từ 6.1.1 đến 9.5, kèm video review và hướng dẫn cài đặt dễ làm theo.</p>
 <div class="btns">
-<a class="btn p" href="https://www.tiktok.com/@samsungatest67.0.id" target="_blank" rel="noopener">Xem video trên TikTok</a>
-<a class="btn p" href="https://www.youtube.com/@samsungatest67.0.youtube" target="_blank" rel="noopener">Xem video trên YouTube</a>
+<a class="btn p" href="https://www.tiktok.com/@samsungatest67.0.id" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tt"/></svg>Xem video trên TikTok</a>
+<a class="btn p" href="https://www.youtube.com/@samsungatest67.0.youtube" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-yt"/></svg>Xem video trên YouTube</a>
 </div>
 </div></div>
 
@@ -266,35 +328,41 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <button class="dev-tile" data-d="S7"><div class="pic"><img id="imgS7" alt="Samsung Galaxy S7"></div><div><b>Galaxy S7</b><span id="cntS7"></span></div></button>
 <button class="dev-tile" data-d="S7E"><div class="pic"><img id="imgS7E" alt="Samsung Galaxy S7 Edge"></div><div><b>Galaxy S7 Edge</b><span id="cntS7E"></span></div></button>
 </div>
-<div class="grid" id="grid"></div>
-<div class="empty" id="empty">Bấm vào một thiết bị ở trên để xem các bản ROM.</div>
 </div></section>
+
+<div class="rv" id="romView" role="dialog" aria-modal="true" aria-labelledby="rvTitle">
+<div class="rv-bar"><div class="wrap rv-in">
+<button type="button" class="rv-x" id="rvClose" aria-label="Thoát xem danh sách ROM" title="Thoát"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+<button type="button" class="rv-t" id="rvT" aria-expanded="false" aria-controls="specs"><img id="rvImg" alt=""><div><b id="rvTitle"></b><span id="rvCnt"></span><span class="rv-hint">Bấm để xem thông số</span></div><span class="rv-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+</div></div>
+<div class="wrap rv-body"><div class="specs" id="specs"><div><div class="specs-box" id="specsBox"></div></div></div><div class="grid" id="grid"></div></div>
+</div>
 
 <section id="video"><div class="wrap">
 <h2>Video &amp; kênh</h2>
 <p class="sub">Xem review, so sánh và hướng dẫn chi tiết từng bản ROM.</p>
 <div class="social">
-<div class="soc"><b>YouTube</b><p>Video review, demo và hướng dẫn flash ROM đầy đủ.</p><a class="btn p" href="https://www.youtube.com/@samsungatest67.0.youtube" target="_blank" rel="noopener">Mở kênh YouTube</a></div>
-<div class="soc"><b>TikTok</b><p>Clip ngắn giới thiệu nhanh tính năng và cập nhật mới.</p><a class="btn p" href="https://www.tiktok.com/@samsungatest67.0.id" target="_blank" rel="noopener">Mở kênh TikTok</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-yt"/></svg>YouTube</b><p>Video review, demo và hướng dẫn flash ROM đầy đủ.</p><a class="btn p" href="https://www.youtube.com/@samsungatest67.0.youtube" target="_blank" rel="noopener">Mở kênh YouTube</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</b><p>Clip ngắn giới thiệu nhanh tính năng và cập nhật mới.</p><a class="btn p" href="https://www.tiktok.com/@samsungatest67.0.id" target="_blank" rel="noopener">Mở kênh TikTok</a></div>
 </div>
 </div></section>
 
 <section id="twrp"><div class="wrap">
-<h2>TWRP - Team Win Recovery Project</h2>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-tw"/></svg>TWRP - Team Win Recovery Project</h2>
 <p class="sub">Recovery tùy chỉnh dùng để flash ROM, sao lưu và khôi phục dữ liệu.</p>
 <div class="social">
-<div class="soc"><b>Samsung Galaxy A51 4G</b><p>Bản TWRP dành cho Galaxy A51 4G.</p><a class="btn p" href="https://drive.google.com/file/d/1H-iS1de9sUiQhZObG9VVl26D6gnoQmO6/view" target="_blank" rel="noopener">Tải TWRP A51 4G</a></div>
-<div class="soc"><b>Samsung Galaxy M51</b><p>Thư mục chứa các bản TWRP cho Galaxy M51.</p><a class="btn p" href="https://drive.google.com/drive/folders/1l3dp_9o1_thDfTK3j-RzZ5OL6huM8u0g?usp=sharing" target="_blank" rel="noopener">Mở thư mục TWRP M51</a></div>
-<div class="soc"><b>Samsung Galaxy Note 7 / Note FE</b><p>Thư mục chứa các bản TWRP cho Galaxy Note 7 / Note FE.</p><a class="btn p" href="https://drive.google.com/drive/folders/17S7lLk7JToIL9S_LlEVYVjgQYBSliUnz" target="_blank" rel="noopener">Mở thư mục TWRP Note 7 / Note FE</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-tw"/></svg>Samsung Galaxy A51 4G</b><p>Bản TWRP dành cho Galaxy A51 4G.</p><a class="btn p" href="https://drive.google.com/file/d/1H-iS1de9sUiQhZObG9VVl26D6gnoQmO6/view" target="_blank" rel="noopener">Tải TWRP A51 4G</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-tw"/></svg>Samsung Galaxy M51</b><p>Thư mục chứa các bản TWRP cho Galaxy M51.</p><a class="btn p" href="https://drive.google.com/drive/folders/1l3dp_9o1_thDfTK3j-RzZ5OL6huM8u0g?usp=sharing" target="_blank" rel="noopener">Mở thư mục TWRP M51</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-tw"/></svg>Samsung Galaxy Note 7 / Note FE</b><p>Thư mục chứa các bản TWRP cho Galaxy Note 7 / Note FE.</p><a class="btn p" href="https://drive.google.com/drive/folders/17S7lLk7JToIL9S_LlEVYVjgQYBSliUnz" target="_blank" rel="noopener">Mở thư mục TWRP Note 7 / Note FE</a></div>
 </div>
 </div></section>
 
 <section id="orangefox"><div class="wrap">
-<h2>OrangeFox Recovery</h2>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-of"/></svg>OrangeFox Recovery</h2>
 <p class="sub">Recovery tùy chỉnh thay thế TWRP.</p>
 <div class="social">
-<div class="soc"><b>Samsung Galaxy A51 4G</b><p>Thư mục chứa bản OrangeFox cho Galaxy A51 4G.</p><a class="btn p" href="https://drive.google.com/drive/folders/1G1dz8EPH9oTgUVYgtSsGbMd5Q5PHShPT?usp=sharing" target="_blank" rel="noopener">Mở thư mục OrangeFox A51 4G</a></div>
-<div class="soc"><b>Samsung Galaxy M51</b><p>Bản phát hành OrangeFox cho Galaxy M51 trên GitHub.</p><a class="btn p" href="https://github.com/kurtnettle/android_device_samsung_m51_recovery/releases/tag/R12.0_8" target="_blank" rel="noopener">Tải OrangeFox M51</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-of"/></svg>Samsung Galaxy A51 4G</b><p>Thư mục chứa bản OrangeFox cho Galaxy A51 4G.</p><a class="btn p" href="https://drive.google.com/drive/folders/1G1dz8EPH9oTgUVYgtSsGbMd5Q5PHShPT?usp=sharing" target="_blank" rel="noopener">Mở thư mục OrangeFox A51 4G</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-of"/></svg>Samsung Galaxy M51</b><p>Bản phát hành OrangeFox cho Galaxy M51 trên GitHub.</p><a class="btn p" href="https://github.com/kurtnettle/android_device_samsung_m51_recovery/releases/tag/R12.0_8" target="_blank" rel="noopener">Tải OrangeFox M51</a></div>
 </div>
 </div></section>
 
@@ -317,12 +385,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </div></section>
 
 <section id="telegram"><div class="wrap">
-<h2>Nhóm Telegram</h2>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-tg"/></svg>Nhóm Telegram</h2>
 <p class="sub">Tham gia nhóm UPROM để trao đổi, hỏi đáp và nhận ROM mới cùng cộng đồng.</p>
 <div class="social">
-<div class="soc"><b>UPROM Samsung Galaxy M51</b><p>Nhóm dành cho người dùng Galaxy M51.</p><a class="btn p" href="https://t.me/SammyM51Mods" target="_blank" rel="noopener">Vào nhóm M51</a></div>
-<div class="soc"><b>UPROM A51 4G: Better Call Ice</b><p>Nhóm UPROM dành cho người dùng Galaxy A51 4G.</p><a class="btn p" href="https://t.me/Bettercallice" target="_blank" rel="noopener">Vào nhóm Better Call Ice</a></div>
-<div class="soc"><b>UPROM A51 4G: Tiguan (X-ROM Archive)</b><p>Nhóm lưu trữ X-ROM cho Galaxy A51 4G.</p><a class="btn p" href="https://t.me/GalaxyA51user" target="_blank" rel="noopener">Vào nhóm Tiguan</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-tg"/></svg>UPROM Samsung Galaxy M51</b><p>Nhóm dành cho người dùng Galaxy M51.</p><a class="btn p" href="https://t.me/SammyM51Mods" target="_blank" rel="noopener">Vào nhóm M51</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-tg"/></svg>UPROM A51 4G: Better Call Ice</b><p>Nhóm UPROM dành cho người dùng Galaxy A51 4G.</p><a class="btn p" href="https://t.me/Bettercallice" target="_blank" rel="noopener">Vào nhóm Better Call Ice</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-tg"/></svg>UPROM A51 4G: Tiguan (X-ROM Archive)</b><p>Nhóm lưu trữ X-ROM cho Galaxy A51 4G.</p><a class="btn p" href="https://t.me/GalaxyA51user" target="_blank" rel="noopener">Vào nhóm Tiguan</a></div>
 </div>
 </div></section>
 
@@ -343,10 +411,10 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <h2>Liên hệ</h2>
 <p class="sub">Cần hỗ trợ hoặc muốn hợp tác? Liên hệ SAMSUNGATEST™ qua các kênh dưới đây.</p>
 <div class="social">
-<div class="soc"><b>Gmail</b><p>nguyennhattien665@gmail.com</p><a class="btn p" href="mailto:nguyennhattien665@gmail.com">Gửi email</a></div>
-<div class="soc"><b>Telegram</b><p>@samsungatest67</p><a class="btn p" href="https://t.me/samsungatest67" target="_blank" rel="noopener">Nhắn Telegram</a></div>
-<div class="soc"><b>TikTok</b><p>@samsungatest67.0.id</p><a class="btn p" href="https://www.tiktok.com/@samsungatest67.0.id" target="_blank" rel="noopener">Mở TikTok</a></div>
-<div class="soc"><b>Zalo</b><p>0368928173</p><a class="btn p" href="https://zalo.me/0368928173" target="_blank" rel="noopener">Nhắn Zalo</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-gm"/></svg>Gmail</b><p>nguyennhattien665@gmail.com</p><a class="btn p" href="mailto:nguyennhattien665@gmail.com">Gửi email</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-tg"/></svg>Telegram</b><p>@samsungatest67</p><a class="btn p" href="https://t.me/samsungatest67" target="_blank" rel="noopener">Nhắn Telegram</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</b><p>@samsungatest67.0.id</p><a class="btn p" href="https://www.tiktok.com/@samsungatest67.0.id" target="_blank" rel="noopener">Mở TikTok</a></div>
+<div class="soc"><b><svg class="ic" aria-hidden="true"><use href="#i-zl"/></svg>Zalo</b><p>0368928173</p><a class="btn p" href="https://zalo.me/0368928173" target="_blank" rel="noopener">Nhắn Zalo</a></div>
 </div>
 </div></section>
 
@@ -380,10 +448,10 @@ var items=[
 {n:"One UI 8.5",a:"Android 16",k:M,dn:MN,v:"UN1CA 4.0.0",p:"Samsung S23FE",yt:"https://www.youtube.com/shorts/GNGRgzWbMQY",l:"https://drive.google.com/file/d/1tqRoauXFDZJDlsDYxmlMBDT2MdVfPujp/view"},
 {n:"One UI 8.5",a:"Android 16",k:M,dn:MN,v:"SPIDERGIRL OS",p:"Samsung S23",c:"GitHub-mehedihjoy0",yt:"https://www.youtube.com/watch?v=b_VPdYa7_YQ&t=3s",l:"https://pixeldrain.com/u/HxWoAPiv"},
 {n:"One UI 9",a:"Android 17",k:M,dn:MN,v:"UN1CA 5.3.0",p:"Samsung S23",yt:"https://www.youtube.com/watch?v=E_b0qhQadTE&t=47s",l:"https://drive.google.com/file/d/1oEq76l1VUaaC_WR2yHHuXX7hz_M2NJP3/view"},
-{n:"One UI 9.5",a:"Android 17",k:M,dn:MN,v:"UN1CA 5.4.0",p:"Samsung S23",l:"https://drive.google.com/file/d/1DLLqIK8kcePvQhmKU8kD41QSu4NkTxv3/view"},
+{n:"One UI 9.5",a:"Android 17",k:M,dn:MN,v:"UN1CA 5.5.0",p:"Samsung S23",l:"https://drive.google.com/file/d/1CAoXeZ5Eo17gYMplB5ubrShnOJ6AoFKg/view"},
 {n:"Evolution X 11.7",a:"Android 16",k:"S7E",dn:"Galaxy S7 Edge",v:"Evolution X",l:"https://drive.google.com/drive/folders/1Q7M3k7hDeofZWss23Hn74y2x5z7k3qzb"}
 ];
-var grid=document.getElementById("grid"),empty=document.getElementById("empty"),cur="";
+var grid=document.getElementById("grid"),cur="";
 function port(i){return i.p?'<div class="credit">Port: '+i.p+'</div>':"";}
 function credit(i){
   var m={
@@ -393,21 +461,69 @@ function credit(i){
   var c=i.c||(m[i.k]&&m[i.k][i.n]);
   return c?'<div class="credit">Ghi c\u00f4ng: '+c+'</div>':"";
 }
+function card(i,n){
+  var vd=!i.yt?'':'<a href="'+i.yt+'" target="_blank" rel="noopener">Xem video</a>';
+  var dl=i.l?'<a class="dl" href="'+i.l+'" target="_blank" rel="noopener">Tải ROM</a>':'<a style="opacity:.5;pointer-events:none">Sắp có</a>';
+  return '<div class="card" style="--i:'+n+'"><div class="top"><span class="tag">'+i.a+'</span><img class="thumb" src="'+IMG[i.k]+'" alt=""></div><h3>'+i.n+'</h3>'+port(i)+credit(i)+'<div><b>'+i.v+'</b></div><div class="dev">Hỗ trợ: Samsung '+i.dn+'</div>'+
+  '<div class="row">'+dl+vd+'</div></div>';
+}
+var grp="one";
+function defGrp(d){var l=items.filter(function(i){return i.k===d}),n=l.filter(isOneUI).length;return n||!l.length?"one":"other";}
+function isOneUI(i){return i.n.indexOf("One UI")===0;}
+function groupBody(){
+  var list=items.filter(function(i){return i.k===cur});
+  var show=list.filter(function(i){return (grp==="one")===isOneUI(i)});
+  return show.length?show.map(card).join(""):'<div class="gn">'+(grp==="one"?'Chưa có bản One UI nào cho thiết bị này, sẽ sớm được cập nhật.':'Chưa có bản ROM khác, sẽ sớm được cập nhật.')+'</div>';
+}
 function render(){
   var list=items.filter(function(i){return i.k===cur});
-  grid.innerHTML=list.map(function(i,n){
-    var vd=!i.yt?'':'<a href="'+i.yt+'" target="_blank" rel="noopener">Xem video</a>';
-    var dl=i.l?'<a class="dl" href="'+i.l+'" target="_blank" rel="noopener">Tải ROM</a>':'<a style="opacity:.5;pointer-events:none">Sắp có</a>';
-    return '<div class="card" style="--i:'+n+'"><div class="top"><span class="tag">'+i.a+'</span><img class="thumb" src="'+IMG[i.k]+'" alt=""></div><h3>'+i.n+'</h3>'+port(i)+credit(i)+'<div><b>'+i.v+'</b></div><div class="dev">Hỗ trợ: Samsung '+i.dn+'</div>'+
-    '<div class="row">'+dl+vd+'</div></div>';
-  }).join("");
-  empty.textContent=cur&&!list.length?"Thi\u1ebft b\u1ecb n\u00e0y ch\u01b0a c\u00f3 b\u1ea3n ROM, s\u1ebd s\u1edbm \u0111\u01b0\u1ee3c c\u1eadp nh\u1eadt.":"B\u1ea5m v\u00e0o m\u1ed9t thi\u1ebft b\u1ecb \u1edf tr\u00ean \u0111\u1ec3 xem c\u00e1c b\u1ea3n ROM.";
-  empty.style.display=list.length?"none":"block";
+  if(cur){
+    var n1=list.filter(isOneUI).length,n2=list.length-n1;
+    function tab(g,t,c){return '<button type="button" class="chip gtab'+(grp===g?' on':'')+'" data-g="'+g+'" aria-pressed="'+(grp===g)+'">'+t+'<small>('+c+')</small></button>';}
+    grid.innerHTML='<div class="gt">'+tab("one","One UI",n1)+tab("other","Other ROMs",n2)+'</div><div class="gbody" id="gbody">'+groupBody()+'</div>';
+  }else{
+    grid.innerHTML=list.map(card).join("");
+  }
 }
-function setCur(d){cur=d;document.querySelectorAll(".dev-tile").forEach(function(c){c.classList.toggle("on",c.getAttribute("data-d")===d)});render();}
-document.addEventListener("click",function(e){var b=e.target.closest(".dev-tile");if(!b)return;var d=b.getAttribute("data-d");setCur(cur===d?"":d);});
+var rv=document.getElementById("romView"),rvClose=document.getElementById("rvClose"),lastTile=null,enterT=0;
+var SPECS={
+A51:[["Chip xử lý (CPU)","Exynos 9611 8 nhân"],["Tốc độ CPU","4 nhân 2.3 GHz & 4 nhân 1.7 GHz"],["Chip đồ họa (GPU)","Mali-G72"],["RAM","6 GB"],["Dung lượng lưu trữ","128 GB"],["Dung lượng pin","4000 mAh"],["Loại pin","Li-Po"],["Hỗ trợ sạc tối đa","15 W"],["Bảo mật nâng cao","Mở khoá khuôn mặt và Mở khoá vân tay dưới màn hình"]],
+N7:[["Chip xử lý (CPU)","Exynos 8890 8 nhân"],["Tốc độ CPU","4 nhân 2.6 GHz & 4 nhân 1.6 GHz"],["Chip đồ họa (GPU)","Mali-T880 MP12"],["RAM","4 GB"],["Dung lượng lưu trữ","64 GB"],["Dung lượng pin","3500 mAh"],["Loại pin","Li-Ion"],["Bảo mật nâng cao","Vân tay, Bổ sung cảm biến quét mống mắt"]],
+NFE:[["Chip xử lý (CPU)","Exynos 8890 8 nhân"],["Tốc độ CPU","4 nhân 2.3 GHz & 4 nhân 1.6 GHz"],["Chip đồ họa (GPU)","Mali-T880 MP12"],["RAM","4 GB"],["Dung lượng lưu trữ","64 GB"],["Dung lượng pin","3200 mAh"],["Loại pin","Li-Ion"],["Bảo mật nâng cao","Vân tay, Bổ sung cảm biến quét mống mắt"]],
+S10P:[["Chip xử lý (CPU)","Exynos 9820 8 nhân"],["Tốc độ CPU","2 nhân 2.7 GHz, 2 nhân 2.3 GHz & 4 nhân 1.9 GHz"],["Chip đồ họa (GPU)","Mali-G76 MP12"],["RAM","8 GB"],["Dung lượng lưu trữ","128 GB"],["Dung lượng pin","4100 mAh"],["Loại pin","Li-Ion"],["Bảo mật nâng cao","Mở khoá khuôn mặt và Mở khoá vân tay dưới màn hình"]],
+S7:[["Chip xử lý (CPU)","Exynos 8890 8 nhân"],["Tốc độ CPU","4 nhân 2.3 GHz & 4 nhân 1.7 GHz"],["Chip đồ họa (GPU)","Mali-T880 MP12"],["RAM","4 GB"],["Dung lượng lưu trữ","32 GB"],["Dung lượng pin","3000 mAh"],["Loại pin","Li-Ion"],["Bảo mật nâng cao","Mở khóa bằng vân tay"]],
+S7E:[["Chip xử lý (CPU)","Exynos 8890 8 nhân"],["Tốc độ CPU","4 nhân 2.3 GHz & 4 nhân 1.7 GHz"],["Chip đồ họa (GPU)","Mali-T880 MP12"],["RAM","4 GB"],["Dung lượng lưu trữ","32 GB"],["Dung lượng pin","3600 mAh"],["Loại pin","Li-Ion"],["Bảo mật nâng cao","Mở khóa bằng vân tay"]],
+M51:[["Chip xử lý (CPU)","Snapdragon 730 8 nhân"],["Tốc độ CPU","2 nhân 2.2 GHz & 6 nhân 1.8 GHz"],["Chip đồ họa (GPU)","Adreno 618"],["RAM","8 GB"],["Dung lượng lưu trữ","128 GB"],["Dung lượng pin","7000 mAh"],["Loại pin","Li-Ion"],["Hỗ trợ sạc tối đa","25 W"],["Bảo mật nâng cao","Mở khoá khuôn mặt và Mở khoá vân tay cạnh viền"]]
+};
+var rvT=document.getElementById("rvT"),specsEl=document.getElementById("specs");
+function setSpecs(d,name){
+  var sp=SPECS[d];
+  specsEl.classList.remove("open");rvT.setAttribute("aria-expanded","false");
+  rvT.classList.toggle("has",!!sp);rvT.disabled=!sp;
+  document.getElementById("specsBox").innerHTML=sp?'<h3>Thông số '+name+'</h3>'+sp.map(function(r){return '<div class="sp-row"><span>'+r[0]+'</span><b>'+r[1].replace(/&/g,"&amp;")+'</b></div>';}).join(""):"";
+}
+rvT.addEventListener("click",function(){if(!SPECS[cur])return;var o=!specsEl.classList.contains("open");specsEl.classList.toggle("open",o);rvT.setAttribute("aria-expanded",o?"true":"false");});
+function openRom(d,btn){
+  grp=defGrp(d);cur=d;lastTile=btn;
+  document.querySelectorAll(".dev-tile").forEach(function(c){c.classList.toggle("on",c===btn)});
+  var r=btn.getBoundingClientRect();rv.style.setProperty("--cx",(r.left+r.width/2)+"px");rv.style.setProperty("--cy",(r.top+r.height/2)+"px");
+  rv.classList.add("enter");render();
+  var im=document.getElementById("rvImg");im.onerror=function(){this.onerror=null;this.src=PH;};im.src=IMG[d];
+  document.getElementById("rvTitle").textContent=btn.querySelector("b").textContent;
+  document.getElementById("rvCnt").textContent=btn.querySelector("span").textContent;setSpecs(d,btn.querySelector("b").textContent);
+  rv.scrollTop=0;rv.classList.add("open");clearTimeout(enterT);enterT=setTimeout(function(){rv.classList.remove("enter");},1600);document.documentElement.style.overflow="hidden";
+  setTimeout(function(){rvClose.focus({preventScroll:true});},50);
+}
+function closeRom(){
+  if(!rv.classList.contains("open"))return;
+  rv.classList.remove("open");document.documentElement.style.overflow="";
+  document.querySelectorAll(".dev-tile").forEach(function(c){c.classList.remove("on")});
+  cur="";if(lastTile)lastTile.focus({preventScroll:true});
+}
+rvClose.addEventListener("click",closeRom);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeRom();});
+document.addEventListener("click",function(e){var t=e.target.closest(".gtab");if(t){var g=t.getAttribute("data-g");if(g!==grp){var dir=g==="other"?"s-r":"s-l";grp=g;document.querySelectorAll(".gtab").forEach(function(x){var on=x.getAttribute("data-g")===grp;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});var gb=document.getElementById("gbody");gb.className="gbody";gb.innerHTML=groupBody();void gb.offsetWidth;gb.className="gbody "+dir;}return;}var b=e.target.closest(".dev-tile");if(!b)return;openRom(b.getAttribute("data-d"),b);});
 ["A51","M51","N7","NFE","S10P","S7","S7E"].forEach(function(k){var im=document.getElementById("img"+k);im.onerror=function(){this.onerror=null;this.src=PH;};im.src=IMG[k];var c=items.filter(function(i){return i.k===k}).length;document.getElementById("cnt"+k).textContent=c?c+" b\u1ea3n ROM":"S\u1eafp c\u00f3";});
-setCur("");
 (function(){
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var els=document.querySelectorAll("section .wrap > h2, section .wrap > .sub, .devs, .soc, .warn, ol.steps");
